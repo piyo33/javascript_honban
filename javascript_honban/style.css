@@ -1,0 +1,84 @@
+@charset "UTF-8";
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: #e6dff2; /* ★初期色を薄い紫に変更 */
+  color: #2b2927;
+  font-family: "Times New Roman", "YuMincho", "Hiragino Mincho ProN", serif;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  transition: background-color 0.6s ease;
+  cursor: pointer;
+}
+
+/* メインエリア */
+.hero {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+  cursor: default;
+}
+
+/* 大きくなったアーチ型の写真枠 */
+.arch-slider {
+  position: relative;
+  width: 760px;
+  height: 620px;
+  max-width: 80vw;
+  max-height: 75vh;
+  border-radius: 220px 220px 0 0;
+  overflow: hidden;
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.14);
+  background-color: #ffffff;
+}
+
+/* 枠の中の画像 */
+.slide {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 1.2s ease-in-out;
+}
+
+.slide.active {
+  opacity: 1;
+  z-index: 1;
+}
+
+/* 写真に被さる大きい文字（サイトを開いた時にフェードイン） */
+.hero-title {
+  position: absolute;
+  bottom: -32px;
+  left: 50%;
+  font-size: clamp(4rem, 7vw, 7.5rem);
+  font-weight: bold;
+  color: #ffffff;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  z-index: 3;
+  text-shadow: 0 6px 22px rgba(0, 0, 0, 0.3);
+  pointer-events: none;
+
+  opacity: 0;
+  transform: translate(-50%, 30px);
+  transition: opacity 1.5s ease-out, transform 1.5s ease-out;
+}
+
+.hero-title.is-visible {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
